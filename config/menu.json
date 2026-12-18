@@ -1,8 +1,8 @@
 {
   "bistroName": "Copper Kettle Bistro",
-  "apiVersion": "v1",
-  "routerMode": "legacy",
-  "corsEnabled": false,
+  "apiVersion": "v1-cors",
+  "routerMode": "cors-open",
+  "corsEnabled": true,
   "items": [
     { "id": "burger-classic", "name": "Kettle Smash Burger", "priceCents": 1450 },
     { "id": "salad-caesar", "name": "Charred Romaine Caesar", "priceCents": 1100 },
