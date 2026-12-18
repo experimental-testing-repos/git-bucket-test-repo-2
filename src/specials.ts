@@ -12,6 +12,9 @@ export const DAILY_SPECIALS: DailySpecial[] = [
   { day: "Sunday", dish: "Shakshuka Skillet", priceCents: 1450 },
 ];
 
+// TODO: move late-night flag into config/menu.json
+export const LATE_NIGHT_ENABLED = true;
+
 export function getSpecialForDay(day: string): DailySpecial | undefined {
   return DAILY_SPECIALS.find((s) => s.day.toLowerCase() === day.toLowerCase());
 }
