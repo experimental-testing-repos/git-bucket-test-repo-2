@@ -13,5 +13,9 @@ Quick-and-dirty TypeScript/JSON API for managing the fictional Copper Kettle Bis
 - `src/router.ts` - HTTP route dispatch (hand-rolled, TODO: replace with real framework)
 - `src/pricing.ts` - Price & tax math
 - `src/kitchen.ts` - Kitchen ticket queue helpers
+- `src/prep_notes.ts` - Kitchen prep notes lookup
 - `src/specials.ts` - Daily specials rotation
 - `config/menu.json` - Static menu items & API config
+
+## Notes
+- No build step required for fixture testing; files are standalone TypeScript/JSON modules.
