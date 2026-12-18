@@ -11,13 +11,15 @@ export const PRICING_RULES = {
   currency: "USD",
   taxRate: 0.0825,
   serviceFeeCents: 0,
-  activePromo: "none",
+  activePromo: "happy-hour-20",
+  happyHourDiscountRate: 0.2,
 };
 
 export function calculateLineTotal(item: LineItem): number {
-  const subtotal = item.unitPriceCents * item.quantity;
-  const tax = Math.round(subtotal * PRICING_RULES.taxRate);
-  return subtotal + tax + PRICING_RULES.serviceFeeCents;
+  const rawSubtotal = item.unitPriceCents * item.quantity;
+  const discounted = Math.round(rawSubtotal * (1 - PRICING_RULES.happyHourDiscountRate));
+  const tax = Math.round(discounted * PRICING_RULES.taxRate);
+  return discounted + tax + PRICING_RULES.serviceFeeCents;
 }
 // === PRICING RULES END ===
 
