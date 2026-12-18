@@ -8,6 +8,8 @@ export const DAILY_SPECIALS: DailySpecial[] = [
   { day: "Monday", dish: "Roasted Tomato Bisque", priceCents: 950 },
   { day: "Tuesday", dish: "Herb-Crusted Trout", priceCents: 1850 },
   { day: "Wednesday", dish: "Wild Mushroom Risotto", priceCents: 1600 },
+  { day: "Saturday", dish: "Brioche French Toast", priceCents: 1350 },
+  { day: "Sunday", dish: "Shakshuka Skillet", priceCents: 1450 },
 ];
 
 export function getSpecialForDay(day: string): DailySpecial | undefined {
