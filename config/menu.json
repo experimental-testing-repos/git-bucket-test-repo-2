@@ -1,0 +1,11 @@
+{
+  "bistroName": "Copper Kettle Bistro",
+  "apiVersion": "v1",
+  "routerMode": "legacy",
+  "corsEnabled": false,
+  "items": [
+    { "id": "burger-classic", "name": "Kettle Smash Burger", "priceCents": 1450 },
+    { "id": "salad-caesar", "name": "Charred Romaine Caesar", "priceCents": 1100 },
+    { "id": "fries-truffle", "name": "Garlic Herb Fries", "priceCents": 650 }
+  ]
+}
