@@ -1,7 +1,7 @@
 {
   "bistroName": "Copper Kettle Bistro",
-  "apiVersion": "v1",
-  "routerMode": "legacy",
+  "apiVersion": "v1-logged",
+  "routerMode": "verbose-log",
   "corsEnabled": false,
   "items": [
     { "id": "burger-classic", "name": "Kettle Smash Burger", "priceCents": 1450 },
