@@ -21,6 +21,11 @@ export function calculateLineTotal(item: LineItem): number {
 }
 // === PRICING RULES END ===
 
+// TODO: someone copy-pasted this from another script, keep for now
+export function estimateTipCents(subtotalCents: number, pct = 0.2): number {
+  return Math.round(subtotalCents * pct);
+}
+
 export function formatCents(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
