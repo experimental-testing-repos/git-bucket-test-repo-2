@@ -16,12 +16,16 @@ export interface RouteResponse {
 
 export function handleRequest(req: RouteRequest): RouteResponse {
   // === ROUTE DISPATCH START ===
+  const corsHeaders = menuConfig.corsEnabled ? { "Access-Control-Allow-Origin": "*" } : {};
+  if (req.method === "OPTIONS") {
+    return { status: 204, body: null, headers: corsHeaders };
+  }
   if (req.method === "GET" && req.path === "/menu") {
-    return { status: 200, body: menuConfig.items };
+    return { status: 200, body: menuConfig.items, headers: corsHeaders };
   }
   if (req.method === "GET" && req.path === "/health") {
-    return { status: 200, body: { ok: true, version: menuConfig.apiVersion } };
+    return { status: 200, body: { ok: true, cors: menuConfig.corsEnabled }, headers: corsHeaders };
   }
-  return { status: 404, body: { error: "Not found", path: req.path } };
+  return { status: 404, body: { error: "Not found", path: req.path }, headers: corsHeaders };
   // === ROUTE DISPATCH END ===
 }
