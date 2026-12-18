@@ -10,14 +10,16 @@ export interface LineItem {
 export const PRICING_RULES = {
   currency: "USD",
   taxRate: 0.0825,
-  serviceFeeCents: 0,
-  activePromo: "none",
+  serviceFeeCents: 250,
+  activePromo: "holiday-surcharge",
+  holidaySurchargeRate: 0.15,
 };
 
 export function calculateLineTotal(item: LineItem): number {
-  const subtotal = item.unitPriceCents * item.quantity;
-  const tax = Math.round(subtotal * PRICING_RULES.taxRate);
-  return subtotal + tax + PRICING_RULES.serviceFeeCents;
+  const rawSubtotal = item.unitPriceCents * item.quantity;
+  const withSurcharge = Math.round(rawSubtotal * (1 + PRICING_RULES.holidaySurchargeRate));
+  const tax = Math.round(withSurcharge * PRICING_RULES.taxRate);
+  return withSurcharge + tax + PRICING_RULES.serviceFeeCents;
 }
 // === PRICING RULES END ===
 
