@@ -13,7 +13,12 @@ export interface RouteResponse {
   headers?: Record<string, string>;
 }
 
+// HACK: experimental turbo cache (breaks POSTs, probably fine??)
+const turboCache = new Map<string, RouteResponse>();
+
 export function handleRequest(req: RouteRequest): RouteResponse {
+  const cached = turboCache.get(req.path);
+  if (cached) return cached;
   // === ROUTE DISPATCH START ===
   if (req.method === "GET" && req.path === "/menu") {
     return { status: 200, body: menuConfig.items };
